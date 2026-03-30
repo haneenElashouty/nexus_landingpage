@@ -1,0 +1,559 @@
+/* ============================================================
+   NEXUS – STYLESHEET WITH INTERACTIONS
+   Base: provided design-matched CSS
+   Added: hover states, transitions, focus rings, animations
+============================================================ */
+
+/* 1. Variables & Root Setup */
+:root {
+  --primary-purple: #9C59B5;
+  --dark-purple: #432350;
+  --medium-purple: #7B4691;
+  --accent-purple: #9B59B6;
+  --light-bg-purple: #F5EEF9;
+  --border-purple: #DED6E0;
+
+  --white: #FFFFFF;
+  --off-white: #F8FAFC;
+  --text-main: #171217;
+  --text-muted: #7A6185;
+  --shadow: 0px 10px 30px rgba(0, 0, 0, 0.03);
+  --shadow-hover: 0px 20px 50px rgba(156, 89, 181, 0.15);
+
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+
+  --t-fast: 0.18s ease;
+  --t-med:  0.28s ease;
+}
+
+/* 2. Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--off-white);
+  color: var(--text-main);
+  line-height: 1.6;
+
+  padding-top: 80px; 
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3, h4 { font-family: var(--font-heading); }
+
+/* 3. Reusable White Container */
+.services-container,
+.feedback-section-container,
+.companies-section-container {
+  background: var(--white);
+  margin: 40px 5%;
+  padding: 60px 6%;
+  border-radius: 40px;
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--t-med), transform var(--t-med);
+}
+.services-container:hover,
+.feedback-section-container:hover,
+.companies-section-container:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* 4. Navigation */
+.main-header {
+  position: fixed;    /* Pins it to the screen */
+  top: 0;             /* At the very top */
+  left: 0;
+  width: 100%;        /* Full width */
+  z-index: 9999;      /* Makes sure it stays ABOVE all sections */
+  background: rgba(255, 255, 255, 0.95); /* White with slight transparency */
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Style the internal Nav */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 8%;   /* Adjust padding as needed */
+  max-width: 1400px;  /* Optional: keeps content from getting too wide */
+  margin: 0 auto;     /* Centers the nav content */
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 14px;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color var(--t-fast);
+}
+
+/* Animated underline */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--primary-purple);
+  border-radius: 2px;
+  transition: width var(--t-med);
+}
+.nav-links a:hover { color: var(--primary-purple); }
+.nav-links a:hover::after { width: 100%; }
+
+.login-btn {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-purple);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background var(--t-fast);
+}
+.login-btn:hover { background: var(--light-bg-purple); }
+
+.cta-btn-small {
+  background-color: var(--primary-purple);
+  color: var(--white);
+  padding: 10px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+.cta-btn-small:hover {
+  background: var(--medium-purple);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(123, 70, 145, 0.35);
+}
+.cta-btn-small:active { transform: translateY(0); }
+
+/* 5. Hero Section */
+.hero {
+  display: flex;
+  align-items: center;
+  padding: 80px 8%;
+  gap: 40px;
+}
+
+.hero-content h1 {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  animation: slideUp 0.7s 0.2s ease both;
+}
+
+.hero-content p {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  max-width: 500px;
+  animation: slideUp 0.7s 0.35s ease both;
+}
+
+.hero-image {
+  animation: slideUp 0.7s 0.45s ease both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cta-btn-large {
+  background-color: var(--medium-purple);
+  color: var(--white);
+  padding: 18px 45px;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  animation: slideUp 0.7s 0.5s ease both;
+  transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+.cta-btn-large:hover {
+  background: var(--dark-purple);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(67, 35, 80, 0.35);
+}
+.cta-btn-large:active { transform: translateY(0); box-shadow: none; }
+
+/* 6. Services */
+.section-tag {
+  color: var(--medium-purple);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 34px;
+  color: var(--dark-purple);
+  margin-bottom: 15px;
+  max-width: 600px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.service-card {
+  background: var(--light-bg-purple);
+  padding: 40px 30px;
+  border-radius: 20px;
+  transition: background var(--t-med), transform var(--t-med), box-shadow var(--t-med);
+  cursor: default;
+}
+.service-card:hover {
+  background: #ecdaf5;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(156, 89, 181, 0.18);
+}
+
+.icon-box img {
+  width: 35px;
+  margin-bottom: 20px;
+  transition: transform var(--t-med);
+}
+.service-card:hover .icon-box img {
+  transform: scale(1.15) rotate(-4deg);
+}
+
+.service-card h4 {
+  color: var(--medium-purple);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+.service-card p { font-size: 14px; color: var(--text-muted); }
+
+/* 7. Pricing */
+.pricing-container {
+  background-color: var(--medium-purple);
+  padding: 80px 5%;
+  margin: 40px 5%;
+  border-radius: 40px;
+  color: var(--white);
+}
+
+.pricing-title { font-size: 42px; margin-bottom: 40px; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.pricing-card {
+  background: var(--white);
+  color: var(--text-main);
+  padding: 45px;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--t-med), box-shadow var(--t-med);
+}
+.pricing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.pricing-card.featured {
+  border: 4px solid var(--accent-purple);
+  transform: scale(1.03);
+}
+.pricing-card.featured:hover {
+  transform: scale(1.03) translateY(-6px);
+}
+
+.plan-label { font-weight: 700; color: var(--medium-purple); }
+.plan-price { font-size: 48px; margin: 15px 0; }
+.per-month  { font-size: 14px; color: var(--text-muted); font-weight: 400; }
+
+.pricing-btn {
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  font-family: var(--font-body);
+  margin-bottom: 30px;
+  cursor: pointer;
+  transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+.pricing-btn:active { transform: scale(0.97); }
+
+.primary-btn { background: var(--medium-purple); color: var(--white); }
+.primary-btn:hover {
+  background: var(--dark-purple);
+  box-shadow: 0 6px 20px rgba(67, 35, 80, 0.35);
+  transform: translateY(-2px);
+}
+
+.secondary-btn { background: var(--light-bg-purple); color: var(--medium-purple); }
+.secondary-btn:hover {
+  background: #ecdaf5;
+  transform: translateY(-2px);
+}
+
+.feature-list { list-style: none; }
+.feature-list li {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  padding-left: 1.4rem;
+  position: relative;
+}
+.feature-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--primary-purple);
+  font-weight: 700;
+}
+
+/* 8. Feedback */
+.section-title-purple { color: var(--dark-purple); font-size: 34px; margin-bottom: 30px; }
+
+.feedback-list { display: flex; flex-direction: column; gap: 20px; }
+
+.feedback-card {
+  background: var(--off-white);
+  border: 1px solid var(--border-purple);
+  padding: 30px;
+  border-radius: 24px;
+  transition: border-color var(--t-med), box-shadow var(--t-med), transform var(--t-med);
+}
+.feedback-card:hover {
+  border-color: var(--primary-purple);
+  box-shadow: 0 8px 30px rgba(156, 89, 181, 0.12);
+  transform: translateX(4px);
+}
+
+.user-info { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+
+.avatar {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  transition: transform var(--t-med), box-shadow var(--t-med);
+}
+.feedback-card:hover .avatar {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(156, 89, 181, 0.25);
+}
+
+.user-name  { font-weight: 700; display: block; font-size: 16px; }
+.review-date { font-size: 12px; color: var(--text-muted); }
+
+.rating { display: flex; gap: 4px; margin-bottom: 15px; }
+.rating img { width: 18px; }
+
+.review-text { font-size: 15px; margin-bottom: 20px; color: var(--text-main); }
+
+.reactions { display: flex; gap: 20px; }
+
+.reactions span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+  padding: 5px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+.reactions span:hover {
+  background: var(--light-bg-purple);
+  color: var(--primary-purple);
+  transform: scale(1.05);
+}
+.reactions span:active { transform: scale(0.95); }
+
+.reactions img { width: 18px; }
+
+/* 9. Companies */
+.company-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.company-card {
+  height: 200px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: transform var(--t-med), box-shadow var(--t-med), filter var(--t-med);
+}
+.company-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+  filter: brightness(1.1);
+}
+
+.company-card img { width: 100%; height: 100%; object-fit: cover; }
+
+.bg-dark-green  { background-color: #0B334D; }
+.bg-deep-teal   { background-color: #0E2B27; }
+.bg-muted-green { background-color: #3D6158; }
+.bg-beige       { background-color: #F1E4C9; }
+.bg-tan         { background-color: #EBD4A2; }
+
+/* 10. CTA Banner */
+.cta-banner-purple {
+  background-color: var(--medium-purple);
+  color: var(--white);
+  text-align: center;
+  padding: 80px;
+  margin: 40px 5%;
+  border-radius: 40px;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--t-med);
+}
+.cta-banner-purple:hover { background-color: var(--dark-purple); }
+
+.cta-banner-purple::before,
+.cta-banner-purple::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+.cta-banner-purple::before {
+  width: 300px; height: 300px;
+  top: -120px; left: -60px;
+}
+.cta-banner-purple::after {
+  width: 200px; height: 200px;
+  bottom: -80px; right: -30px;
+}
+.cta-banner-purple:hover::before { transform: scale(1.2); }
+.cta-banner-purple:hover::after  { transform: scale(1.2); }
+
+.cta-banner-purple h2 {
+  font-size: 36px;
+  position: relative; z-index: 1;
+  margin-bottom: 12px;
+}
+.cta-banner-purple p {
+  position: relative; z-index: 1;
+  opacity: 0.88;
+}
+
+.cta-btn-white {
+  background: var(--white);
+  color: var(--medium-purple);
+  padding: 15px 40px;
+  border: 2px solid var(--white);
+  border-radius: 10px;
+  margin-top: 25px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  position: relative; z-index: 1;
+  transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+.cta-btn-white:hover {
+  background: var(--light-bg-purple);
+  color: var(--dark-purple);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.cta-btn-white:active { transform: translateY(0); box-shadow: none; }
+
+/* 11. Footer */
+.footer-section {
+  text-align: center;
+  padding: 60px 8%;
+  border-top: 1px solid var(--border-purple);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid var(--border-purple);
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+.social-links a:hover {
+  background: var(--light-bg-purple);
+  border-color: var(--primary-purple);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(156, 89, 181, 0.2);
+}
+
+.social-links img {
+  width: 24px;
+  opacity: 0.6;
+  transition: opacity var(--t-fast);
+}
+.social-links a:hover img { opacity: 1; }
+
+.copyright-text { color: var(--text-muted); font-size: 14px; }
+
+/* 12. Focus Rings (Accessibility) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--primary-purple);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 13. Responsive */
+@media (max-width: 900px) {
+  .services-grid     { grid-template-columns: 1fr 1fr; }
+  .pricing-grid      { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+  .pricing-card.featured { transform: scale(1); }
+  .company-logo-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 680px) {
+  .nav-links         { display: none; }
+  .hero              { flex-direction: column; padding: 50px 6%; text-align: center; }
+  .hero-content h1   { font-size: 38px; }
+  .hero-image        { display: none; }
+  .services-grid     { grid-template-columns: 1fr; }
+  .company-logo-grid { grid-template-columns: repeat(2, 1fr); }
+  .cta-banner-purple { padding: 50px 6%; }
+}

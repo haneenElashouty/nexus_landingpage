@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus – Manage Your Remote Team</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="stylesheet.css" />
+</head>
+
+<body>
+
+<header class="main-header">
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="nexus logo" class="logo-image" />
+        </div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#feedback">Feedback</a></li>
+            <li><a href="#customers">Customers</a></li>
+        </ul>
+        <div class="nav-auth">
+            <a href="#" class="login-btn">Login</a>
+            <a href="#" class="cta-btn-small">Get Started</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Manage your remote team with Nexus</h1>
+        <p>Nexus is the all-in-one platform for managing remote teams. From onboarding to offboarding, we have you covered.</p>
+        <button class="cta-btn-large">Get Started</button>
+    </div>
+    <div class="hero-image">
+        <img src="hero-illustration.png" alt="Remote team management illustration">
+    </div>
+</section>
+
+<section class="services-container" id="services">
+    <div class="services-header">
+        <h2 class="section-tag">Our Services</h2>
+        <h3 class="section-title">All-in-one platform for remote team management</h3>
+        <p class="section-desc">
+            Nexus provides a comprehensive suite of tools to streamline your remote team's operations, 
+            from onboarding to offboarding.
+        </p>
+    </div>
+    
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="icon-box">
+                <img src="people.svg" alt="Team Management Icon">
+            </div>
+            <h4>Team Management</h4>
+            <p>Manage your team's profiles, roles, and permissions.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-box">
+                <img src="calendar.svg" alt="Scheduling Icon">
+            </div>
+            <h4>Scheduling</h4>
+            <p>Schedule meetings, events, and time off with ease.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-box">
+                <img src="todolist.svg" alt="Task Management Icon">
+            </div>
+            <h4>Task Management</h4>
+            <p>Create, assign, and track tasks across your team.</p>
+        </div>
+    </div>
+</section>
+
+<section class="pricing-container" id="pricing">
+    <h2 class="pricing-title">Pricing</h2>
+    
+    <div class="pricing-grid">
+        <div class="pricing-card">
+            <span class="plan-label">Basic</span>
+            <h3 class="plan-price">Free <span class="per-month">per user/month</span></h3>
+            <button class="pricing-btn secondary-btn">Get Started</button>
+            <ul class="feature-list">
+                <li>Up to 10 users</li>
+                <li>Basic team management</li>
+                <li>Basic scheduling</li>
+                <li>Basic task management</li>
+            </ul>
+        </div>
+
+        <div class="pricing-card featured">
+            <span class="plan-label">Pro</span>
+            <h3 class="plan-price">$10 <span class="per-month">per user/month</span></h3>
+            <button class="pricing-btn primary-btn">Get Started</button>
+            <ul class="feature-list">
+                <li>Unlimited users</li>
+                <li>Advanced team management</li>
+                <li>Advanced scheduling</li>
+                <li>Advanced task management</li>
+                <li>Reporting & analytics</li>
+            </ul>
+        </div>
+
+        <div class="pricing-card">
+            <span class="plan-label">Enterprise</span>
+            <h3 class="plan-price">Contact Us</h3>
+            <button class="pricing-btn secondary-btn">Contact Us</button>
+            <ul class="feature-list">
+                <li>Customizable features</li>
+                <li>Dedicated support</li>
+                <li>Scalable infrastructure</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<section id="feedback" class="feedback-section-container">
+    <h2 class="section-title-purple">Customer Feedback</h2>
+    
+    <div class="feedback-list">
+        <div class="feedback-card">
+            <div class="user-info">
+                <img src="avatar1.png" alt="Ava Harper" class="avatar">
+                <div class="user-details">
+                    <span class="user-name">Ava Harper</span>
+                    <span class="review-date">2023-03-15</span>
+                </div>
+            </div>
+            <div class="rating">
+                <img src="star.svg" alt="star"><img src="star.svg" alt="star"><img src="star.svg" alt="star"><img src="star.svg" alt="star"><img src="star.svg" alt="star">
+            </div>
+            <p class="review-text">Nexus has transformed our remote team's productivity.</p>
+            <div class="reactions">
+                <span class="reaction-btn" onclick="handleReaction(1, 'like')">
+                    <img src="like.svg" alt="like"> <span id="like-1">12</span>
+                </span>
+                <span class="reaction-btn" onclick="handleReaction(1, 'dislike')">
+                    <img src="dislike.svg" alt="dislike"> <span id="dislike-1">2</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="feedback-card">
+            <div class="user-info">
+                <img src="avatar2.png" alt="Owen Carter" class="avatar">
+                <div class="user-details">
+                    <span class="user-name">Owen Carter</span>
+                    <span class="review-date">2023-04-22</span>
+                </div>
+            </div>
+            <div class="rating">
+                <img src="star.svg" alt="star"><img src="star.svg" alt="star"><img src="star.svg" alt="star"><img src="star.svg" alt="star"><img src="starEmpty.svg" alt="star empty">
+            </div>
+            <p class="review-text">Nexus is a great tool for managing remote teams.</p>
+            <div class="reactions">
+                <span class="reaction-btn" onclick="handleReaction(2, 'like')">
+                    <img src="like.svg" alt="like"> <span id="like-2">8</span>
+                </span>
+                <span class="reaction-btn" onclick="handleReaction(2, 'dislike')">
+                    <img src="dislike.svg" alt="dislike"> <span id="dislike-2">1</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="feedback-card">
+            <div class="user-info">
+                <img src="avatar3.png" alt="Isabella Reed" class="avatar">
+                <div class="user-details">
+                    <span class="user-name">Isabella Reed</span>
+                    <span class="review-date">2023-05-10</span>
+                </div>
+            </div>
+            <div class="rating">
+                <img src="star.svg" alt="star"><img src="star.svg" alt="star"><img src="star.svg" alt="star"><img src="star.svg" alt="star"><img src="star.svg" alt="star">
+            </div>
+            <p class="review-text">We've been using Nexus for over a year, and it's been invaluable.</p>
+            <div class="reactions">
+                <span class="reaction-btn" onclick="handleReaction(3, 'like')">
+                    <img src="like.svg" alt="like"> <span id="like-3">15</span>
+                </span>
+                <span class="reaction-btn" onclick="handleReaction(3, 'dislike')">
+                    <img src="dislike.svg" alt="dislike"> <span id="dislike-3">0</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="companies-section-container" id="customers">
+    <h2 class="section-title-purple">Company That Use Us</h2>
+    
+    <div class="company-logo-grid">
+        <div class="company-card bg-dark-green">
+            <img src="comapny1.png" alt="Company 1">
+        </div>
+        <div class="company-card bg-deep-teal">
+            <img src="company2.png" alt="Company 2">
+        </div>
+        <div class="company-card bg-muted-green">
+            <img src="company3.png" alt="Company 3">
+        </div>
+        <div class="company-card bg-beige">
+            <img src="company4.png" alt="Company 4">
+        </div>
+        <div class="company-card bg-tan">
+            <img src="company5.png" alt="Company 5">
+        </div>
+    </div>
+</section>
+
+<section class="final-cta-section">
+    <div class="cta-banner-purple">
+        <h2>Ready to take your remote team to the next level?</h2>
+        <p>Sign up for Nexus today and experience the difference</p>
+        <button class="cta-btn-white">Get Started</button>
+    </div>
+</section>
+
+<footer class="footer-section">
+    <div class="social-links">
+        <a href="#" aria-label="Twitter">
+            <img src="twitter.svg" alt="Twitter">
+        </a>
+        <a href="#" aria-label="LinkedIn">
+            <img src="linkedin.svg" alt="LinkedIn">
+        </a>
+        <a href="#" aria-label="Facebook">
+            <img src="facebook.svg" alt="Facebook">
+        </a>
+    </div>
+
+    <p class="copyright-text">© 2023 Nexus. All rights reserved.</p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
